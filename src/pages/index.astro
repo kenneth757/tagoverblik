@@ -1,0 +1,79 @@
+---
+const site = {
+  name: "Tagoverblik",
+  domain: "tagoverblik.dk",
+  author: "Kenneth Jensen",
+};
+const title = `${site.name} – teknisk guide til nyt tag`;
+const description =
+  "Pris, proces, tagtyper og faldgruber – teknisk guide til boligejere, før du indhenter tilbud på nyt tag.";
+---
+
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`https://${site.domain}/`} />
+  </head>
+  <body>
+    <header style="max-width: 980px; margin: 24px auto; padding: 0 16px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
+        <a href="/" style="text-decoration:none; font-weight:800; font-size:22px;">
+          {site.name}.dk
+        </a>
+        <span style="opacity:.75;">Drevet af {site.author}</span>
+      </div>
+      <nav style="margin-top: 12px; display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="/kolding/">Kolding</a>
+        <a href="/guides/nyt-tag-pris/">Pris</a>
+        <a href="/guides/tagtyper/">Tagtyper</a>
+        <a href="/guides/fejl-og-faldgruber/">Fejl</a>
+        <a href="/guides/laes-tilbud/">Tilbud</a>
+        <a href="/guides/faq-nyt-tag/">FAQ</a>
+      </nav>
+      <hr style="margin-top:16px;" />
+    </header>
+
+    <main style="max-width: 980px; margin: 0 auto; padding: 0 16px 64px;">
+      <h1>Teknisk guide til nyt tag</h1>
+      <p style="max-width: 70ch;">
+        Når man står overfor et tagprojekt til 300.000–650.000 kr, giver det mening at forstå
+        prisdrivere, materialer og processen. Tagoverblik er bygget som en teknisk, praktisk guide
+        – uden marketingfluff.
+      </p>
+
+      <section style="margin-top: 18px; padding: 14px; border: 1px solid #ddd; border-radius: 10px;">
+        <h2 style="margin-top:0;">Start her: Kolding</h2>
+        <p style="margin-bottom: 10px;">
+          Første testby. Målet er at bygge én stærk by-side og et sæt guides, der kan kopieres til
+          næste by, når det spiller.
+        </p>
+        <a href="/kolding/" style="font-weight:700;">Gå til “Nyt tag i Kolding” →</a>
+      </section>
+
+      <h2 style="margin-top: 26px;">Guides</h2>
+      <ul>
+        <li><a href="/guides/nyt-tag-pris/">Hvad koster et nyt tag? (prisdrivere)</a></li>
+        <li><a href="/guides/tagtyper/">Tagtyper: tegl, beton, tagpap, stål</a></li>
+        <li><a href="/guides/fejl-og-faldgruber/">Typiske fejl og faldgruber</a></li>
+        <li><a href="/guides/laes-tilbud/">Sådan læser du et tagtilbud</a></li>
+        <li><a href="/guides/faq-nyt-tag/">FAQ (til rich snippets)</a></li>
+      </ul>
+
+      <h2 style="margin-top: 26px;">Om</h2>
+      <p style="max-width: 70ch;">
+        {site.author} har mange års erfaring med tekniske processer i bygge-/renoveringsprojekter.
+        Formålet er at give boligejere et bedre beslutningsgrundlag, før de indhenter tilbud.
+      </p>
+    </main>
+
+    <footer style="max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; border-top: 1px solid #ddd;">
+      <small style="opacity:.8;">
+        © {new Date().getFullYear()} {site.name}.dk – teknisk guide.
+      </small>
+    </footer>
+  </body>
+</html>

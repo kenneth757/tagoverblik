@@ -1,0 +1,89 @@
+---
+const city = {
+  name: "Kolding",
+  region: "Sydjylland",
+};
+
+const title = `Nyt tag i ${city.name} – pris, proces og tagtyper`;
+const description =
+  `Teknisk guide til nyt tag i ${city.name}: prisdrivere, materialevalg, proces, undertag/ventilation og tilbudstjekliste.`;
+const canonical = `https://tagoverblik.dk/kolding/`;
+---
+
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+  </head>
+
+  <body>
+    <header style="max-width: 980px; margin: 24px auto; padding: 0 16px;">
+      <a href="/" style="text-decoration:none; font-weight:800; font-size:22px;">Tagoverblik.dk</a>
+      <nav style="margin-top: 12px; display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="/kolding/" style="font-weight:700;">Kolding</a>
+        <a href="/guides/nyt-tag-pris/">Pris</a>
+        <a href="/guides/tagtyper/">Tagtyper</a>
+        <a href="/guides/fejl-og-faldgruber/">Fejl</a>
+        <a href="/guides/laes-tilbud/">Tilbud</a>
+        <a href="/guides/faq-nyt-tag/">FAQ</a>
+      </nav>
+      <hr style="margin-top:16px;" />
+    </header>
+
+    <main style="max-width: 980px; margin: 0 auto; padding: 0 16px 64px;">
+      <h1>Nyt tag i {city.name} – teknisk guide</h1>
+      <p style="max-width: 75ch;">
+        Her får du et praktisk overblik før du bruger mange penge på tagudskiftning:
+        hvad der driver prisen, valg af tagtype, processen fra nedtagning til aflevering,
+        og hvad der ofte overses i et tilbud. Fokus er {city.name} og omegn.
+      </p>
+
+      <section style="margin-top: 18px; padding: 14px; border: 1px solid #ddd; border-radius: 10px;">
+        <h2 style="margin-top:0;">Start med de vigtigste guides</h2>
+        <ul>
+          <li><a href="/guides/nyt-tag-pris/">Pris: hvad påvirker prisen pr. m²?</a></li>
+          <li><a href="/guides/tagtyper/">Tagtyper: tegl, beton, tagpap, stål</a></li>
+          <li><a href="/guides/fejl-og-faldgruber/">Fejl og faldgruber (de dyre)</a></li>
+          <li><a href="/guides/laes-tilbud/">Sådan læser du et tilbud</a></li>
+        </ul>
+      </section>
+
+      <h2 style="margin-top: 26px;">Prisdrivere i praksis</h2>
+      <ul>
+        <li><strong>Stillads og adgang</strong> – pladsforhold, hældning og højder påvirker tid og sikkerhed.</li>
+        <li><strong>Tagets kompleksitet</strong> – kviste, skotrender, ovenlys og gennembrydninger koster.</li>
+        <li><strong>Undertag og ventilation</strong> – ofte en skjult forskel på “billigt” og “holdbart”.</li>
+        <li><strong>Inddækninger og detaljer</strong> – her opstår mange lækager, hvis det gøres forkert.</li>
+        <li><strong>Bortskaffelse/affald</strong> – især hvis der er gamle materialer, som kræver særlige procedurer.</li>
+      </ul>
+
+      <h2 style="margin-top: 26px;">Få et seriøst tilbud (kvalificeret)</h2>
+      <p style="max-width: 75ch;">
+        Hvis du vil indhente tilbud, så hjælper det at have styr på de vigtigste data.
+        Brug formularen, så bliver henvendelsen mere præcis (m², tagtype, tidsplan).
+      </p>
+
+      <form method="post" action="#"
+        style="display:grid; gap:10px; max-width:540px; padding: 14px; border: 1px solid #ddd; border-radius: 10px;">
+        <label>Adresse <input name="address" required style="width:100%;" /></label>
+        <label>Tagareal (m²) <input name="sqm" type="number" min="1" required style="width:100%;" /></label>
+        <label>Nuværende tagtype <input name="currentRoof" placeholder="fx tegl, beton, tagpap" style="width:100%;" /></label>
+        <label>Ønsket løsning <input name="newRoof" placeholder="fx nyt tegltag, tagpap, stål" style="width:100%;" /></label>
+        <label>Tidsramme <input name="timeline" placeholder="fx inden sommer / 2-3 måneder" style="width:100%;" /></label>
+        <button type="submit" style="padding:10px 14px;">Send</button>
+      </form>
+
+      <p style="opacity:.75; max-width: 75ch; margin-top: 10px;">
+        (I fase 1 sender formularen ikke noget endnu – vi kobler en form-backend på senere, når Cloudflare Pages er live.)
+      </p>
+    </main>
+
+    <footer style="max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; border-top: 1px solid #ddd;">
+      <small style="opacity:.8;">© {new Date().getFullYear()} Tagoverblik.dk</small>
+    </footer>
+  </body>
+</html>

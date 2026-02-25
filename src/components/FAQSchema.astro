@@ -1,0 +1,23 @@
+---
+/**
+ * props: items: Array<{ q: string, a: string }>
+ */
+const { items = [] } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": items.map((it) => ({
+    "@type": "Question",
+    "name": it.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": it.a
+    }
+  }))
+};
+---
+
+{items.length > 0 && (
+  <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+)}

@@ -1,0 +1,77 @@
+---
+import FAQSchema from "../../components/FAQSchema.astro";
+
+const title = "FAQ om nyt tag – pris, proces, undertag, ventilation og tilbud";
+const description =
+  "Korte, praktiske svar på de typiske spørgsmål før du indhenter tilbud på nyt tag.";
+const canonical = "https://tagoverblik.dk/guides/faq-nyt-tag/";
+
+const items = [
+  {
+    q: "Hvad koster et nyt tag pr. m²?",
+    a: "Det afhænger især af tagtype, stillads/adgang, tagets kompleksitet, undertag, ventilation, inddækninger og affald. Brug prisspænd som pejlemærke og få en tydelig postliste i tilbuddet."
+  },
+  {
+    q: "Skal jeg altid have nyt undertag?",
+    a: "Ikke altid, men undertag er ofte afgørende for holdbarhed. Det skal vurderes konkret ud fra eksisterende løsning, tæthed, fugtforhold og hvordan ventilationen sikres."
+  },
+  {
+    q: "Hvorfor er ventilation så vigtig?",
+    a: "Ventilation reducerer risiko for kondens og fugtskader. Manglende ventilation er en hyppig årsag til skimmel, råd og dårligt indeklima – især ved efterisolering."
+  },
+  {
+    q: "Hvornår kan jeg nøjes med tagrenovering i stedet for nyt tag?",
+    a: "Hvis konstruktion, undertag og detaljer er i god stand, kan delvis renovering være nok. Men hvis der er gentagne lækager, svag undertagsløsning eller mange detaljer, kan et samlet tagprojekt være bedre totaløkonomi."
+  },
+  {
+    q: "Hvad er de typiske ekstraregninger?",
+    a: "Uklare tilbud giver ofte ekstraregninger på stillads, affald, inddækninger, ventilation, tagrender/nedløb og uforudsete forhold i konstruktionen. Spørg altid: 'Hvad er ikke med?'"
+  }
+];
+---
+
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+  </head>
+
+  <body>
+    <header style="max-width: 980px; margin: 24px auto; padding: 0 16px;">
+      <a href="/" style="text-decoration:none; font-weight:800; font-size:22px;">Tagoverblik.dk</a>
+      <nav style="margin-top: 12px; display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="/kolding/">Kolding</a>
+        <a href="/guides/nyt-tag-pris/">Pris</a>
+        <a href="/guides/tagtyper/">Tagtyper</a>
+        <a href="/guides/fejl-og-faldgruber/">Fejl</a>
+        <a href="/guides/laes-tilbud/">Tilbud</a>
+        <a href="/guides/faq-nyt-tag/" style="font-weight:700;">FAQ</a>
+      </nav>
+      <hr style="margin-top:16px;" />
+    </header>
+
+    <main style="max-width: 980px; margin: 0 auto; padding: 0 16px 64px;">
+      <h1>FAQ om nyt tag</h1>
+      <p style="max-width: 75ch;">
+        Korte, praktiske svar på de mest almindelige spørgsmål før du indhenter tilbud.
+      </p>
+
+      {items.map((it) => (
+        <details style="margin-bottom:10px;">
+          <summary><strong>{it.q}</strong></summary>
+          <p style="max-width: 75ch;">{it.a}</p>
+        </details>
+      ))}
+
+      <FAQSchema items={items} />
+    </main>
+
+    <footer style="max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; border-top: 1px solid #ddd;">
+      <small style="opacity:.8;">© {new Date().getFullYear()} Tagoverblik.dk</small>
+    </footer>
+  </body>
+</html>
